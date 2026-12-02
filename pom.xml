@@ -6,14 +6,6 @@
   <artifactId>ecom-rest-client</artifactId>
   <version>1.1.0-SNAPSHOT</version>
 
-  <properties>
-    <maven.compiler.source>1.8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <spring.boot.version>2.4.13</spring.boot.version>
-    <spring-cloud.version>2020.0.6</spring-cloud.version>
-  </properties>
-
   <distributionManagement>
     <repository>
         <id>github</id>
@@ -27,38 +19,52 @@
     </snapshotRepository>
   </distributionManagement>
 
-  <repositories>
-    <repository>
-      <id>github</id>
-      <url>https://maven.pkg.github.com/CostlowTest/meridian-migration-practice</url>
-    </repository>
-  </repositories>
-
-  <dependencies>
-    <dependency>
-        <groupId>com.example.ecom</groupId>
-        <artifactId>ecom-security</artifactId>
-        <version>1.0.0</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.cloud</groupId>
-        <artifactId>spring-cloud-starter-openfeign</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-oauth2-client</artifactId>
-        <version>${spring.boot.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>javax.servlet-api</artifactId>
-        <version>4.0.1</version>
-        <scope>provided</scope>
-    </dependency>
-  </dependencies>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <spring.boot.version>2.7.18</spring.boot.version>
+    <spring-cloud.version>2021.0.9</spring-cloud.version>
+  </properties>
 
   <dependencyManagement>
     <dependencies>
+      <!-- CVE-2023-6378 -->
+      <dependency>
+        <groupId>ch.qos.logback</groupId>
+        <artifactId>logback-classic</artifactId>
+        <version>1.2.13</version>
+      </dependency>
+      <!-- CVE-2023-6378, CVE-2023-6481 -->
+      <dependency>
+        <groupId>ch.qos.logback</groupId>
+        <artifactId>logback-core</artifactId>
+        <version>1.2.13</version>
+      </dependency>
+      <!-- CVE-2024-38808 -->
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-expression</artifactId>
+        <version>5.3.39</version>
+      </dependency>
+      <!-- CVE-2024-22243, CVE-2024-22259, CVE-2024-22262, CVE-2024-38809 -->
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-web</artifactId>
+        <version>5.3.38</version>
+      </dependency>
+      <!-- CVE-2024-22257, CVE-2024-38827 -->
+      <dependency>
+        <groupId>org.springframework.security</groupId>
+        <artifactId>spring-security-core</artifactId>
+        <version>5.7.14</version>
+      </dependency>
+      <!-- CVE-2024-38821 -->
+      <dependency>
+        <groupId>org.springframework.security</groupId>
+        <artifactId>spring-security-web</artifactId>
+        <version>5.7.13</version>
+      </dependency>
       <dependency>
         <groupId>org.springframework.cloud</groupId>
         <artifactId>spring-cloud-dependencies</artifactId>
@@ -76,12 +82,40 @@
     </dependencies>
   </dependencyManagement>
 
+  <dependencies>
+    <dependency>
+        <groupId>com.example.ecom</groupId>
+        <artifactId>ecom-security</artifactId>
+        <version>1.0.0</version>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-openfeign</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-oauth2-client</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>javax.servlet</groupId>
+        <artifactId>javax.servlet-api</artifactId>
+        <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <repositories>
+    <repository>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/CostlowTest/meridian-migration-practice</url>
+    </repository>
+  </repositories>
+
   <build>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.8.1</version>
+        <version>3.16.0</version>
         <configuration>
           <proc>none</proc>  <!-- Let apt-maven-plugin handle it -->
         </configuration>
